@@ -42,6 +42,10 @@
   color: "02f590"
   description: Accepts code it shouldn't, or incorrect code generated
 
+- name: completeness
+  color: "320252"
+  description: Rejects valid code it should accept
+
 - name: breaking
   color: "ff00ff"
   description: Breaking change (S++ code, or the STD)
