@@ -1,0 +1,26 @@
+name: Project or repository
+description: CI, builds, releases, packaging, repository layout, or other work on the project rather than in it.
+title: "[Meta] "
+labels: [meta]
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue
+      description: What's wrong with the project or repository, or what should change.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Links to CI runs, related issues, or background.
+
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Benefit
+      description: What the change gains, and for whom.
+    validations:
+      required: true

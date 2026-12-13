@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/SamG101-Developer/spp/security/policy
+    about: Report vulnerabilities privately, never in a public issue. The policy covers every S++ repository.

@@ -1,0 +1,106 @@
+name: Compiler crash
+description: spp printed "Internal Compiler Error", segfaulted, hung, or was killed while compiling.
+title: "[Crash] "
+labels: [bug, crash]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. A crash is always a bug in the compiler, never in your code.
+        A small repro makes a fix much faster: remove everything that the crash doesn't need.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no report of this crash.
+          required: true
+        - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of S++ crashed?
+      options:
+        - Compiler (spp)
+        - Standard library (SPP-STL)
+        - C runtime (sppc)
+        - IDE plugin (spp-idea)
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The output of `spp version`. If you built spp yourself, add the commit hash.
+      render: text
+      placeholder: |
+        SPP version 0.9.0
+        LLVM version 23.1.8
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - linux-x64
+        - linux-arm64
+        - macos-arm64
+        - windows-x64
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran.
+      placeholder: spp build -m rel
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: |
+        The smallest S++ source that crashes the compiler. If it needs more than one file, or settings in `spp.toml`,
+        include those too, or link a repository.
+      placeholder: |
+        fun main() -> Void {
+            ...
+        }
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Compiler output
+      description: |
+        The full output, including "Raised at" and the call stack. For a segfault or hang, give whatever was printed
+        and say which happened.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last version that worked
+      description: If this used to compile, the last version that compiled it.
+      placeholder: 0.8.0
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Workarounds you found, whether it happens in `-m dev` only or `-m rel` only, and so on.

@@ -1,0 +1,42 @@
+name: Confusing error message
+description: The compiler was right to reject the code, but its message was wrong, unclear, or pointed at the wrong place.
+title: "[Diagnostic] "
+labels: [ergonomics]
+body:
+  - type: markdown
+    attributes:
+      value: If the compiler shouldn't have reported an error at all, use "Other bug" instead.
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The output of `spp version`.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest code that gives the message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: message
+    attributes:
+      label: Error message
+      description: The full message, as printed.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: better
+    attributes:
+      label: What would have helped
+      description: What was wrong or confusing, and what you'd have wanted it to say or point at.
+    validations:
+      required: true

@@ -1,0 +1,93 @@
+name: Other bug
+description: Valid code rejected, invalid code accepted, or a bug in the CLI, the std library, the runtime or the IDE plugin.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no report of this.
+          required: true
+        - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
+          required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Compiler (spp)
+        - spp command-line tool (build, run, test, self, vcs, ...)
+        - Standard library (SPP-STL)
+        - C runtime (sppc)
+        - IDE plugin (spp-idea)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of bug
+      options:
+        - Valid code is rejected
+        - Invalid code is accepted
+        - A command fails or behaves wrongly
+        - Library or runtime behaves wrongly
+        - IDE plugin problem
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The output of `spp version` (and the plugin version, for an IDE problem).
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - linux-x64
+        - linux-arm64
+        - macos-arm64
+        - windows-x64
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code and the exact commands that show the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Paste the output exactly, including the full error message.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
