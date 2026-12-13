@@ -7,7 +7,7 @@ assignees: ''
 
 ---
 
-# Feature Title**
+# Feature Title
 
 - Outline the feature you would like to see implemented.
 - Bullet point key aspects of the feature.
