@@ -1,0 +1,127 @@
+name: Performance problem
+description: Compiling is slow or uses too much memory, or the compiled program is slower than it should be.
+title: "[Performance] "
+labels: [performance]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the compiler never finishes, use "Compiler crash" instead.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no duplicate.
+          required: true
+        - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
+          required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is slow
+      options:
+        - Compile time
+        - Compiler memory use
+        - Speed of the compiled program
+        - Memory use of the compiled program
+        - Size of the compiled program
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The output of `spp version`. If you built spp yourself, add the commit hash.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: versions-affected
+    attributes:
+      label: Versions affected
+      options:
+        - All versions (it has always been like this)
+        - Only newer versions (it used to be better)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - All platforms
+        - linux-x64
+        - linux-arm64
+        - macos-arm64
+        - windows-x64
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Build mode measured
+      description: For a slow compiled program, measure `-m rel`.
+      options:
+        - Both dev and rel
+        - Only dev
+        - Only rel
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code and commands
+      description: The smallest code that shows the problem and the exact commands you ran, or a link to a repository.
+      value: |
+        ```
+
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements
+      description: The times, memory use or sizes you saw, and how you measured them.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Comparison
+      description: What you are comparing against, such as an older spp version or the same program in C++ or Rust, with its numbers.
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      description: CPU model and amount of RAM.
+    validations:
+      required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last version without the problem
+      description: If this used to be better, the last version where it was.
+      placeholder: 0.8.0
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else

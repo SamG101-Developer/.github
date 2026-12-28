@@ -14,7 +14,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I searched the existing issues and found no report of this crash.
+        - label: I searched the existing issues and found no duplicate.
           required: true
         - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
           required: true
@@ -46,10 +46,23 @@ body:
       required: true
 
   - type: dropdown
+    id: versions-affected
+    attributes:
+      label: Versions affected
+      options:
+        - All versions (it has never worked)
+        - Only newer versions (it used to work)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
     id: platform
     attributes:
       label: Platform
+      multiple: true
       options:
+        - All platforms
         - linux-x64
         - linux-arm64
         - macos-arm64
@@ -74,10 +87,10 @@ body:
       description: |
         The smallest S++ source that crashes the compiler. If it needs more than one file, or settings in `spp.toml`,
         include those too, or link a repository.
-      placeholder: |
-        fun main() -> Void {
-            ...
-        }
+      value: |
+        ```
+
+        ```
     validations:
       required: true
 

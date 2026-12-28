@@ -3,6 +3,14 @@ description: CI, builds, releases, packaging, repository layout, or other work o
 title: "[Meta] "
 labels: [meta]
 body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no duplicate.
+          required: true
+
   - type: textarea
     id: issue
     attributes:

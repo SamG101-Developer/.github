@@ -1,5 +1,5 @@
 name: Other bug
-description: Valid code rejected, invalid code accepted, or a bug in the CLI, the std library, the runtime or the IDE plugin.
+description: A bug in the CLI, the std library, the runtime or the IDE plugin, or anything the other forms do not cover.
 title: "[Bug] "
 labels: [bug]
 body:
@@ -8,7 +8,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I searched the existing issues and found no report of this.
+        - label: I searched the existing issues and found no duplicate.
           required: true
         - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
           required: true
@@ -32,8 +32,6 @@ body:
     attributes:
       label: Kind of bug
       options:
-        - Valid code is rejected
-        - Invalid code is accepted
         - A command fails or behaves wrongly
         - Library or runtime behaves wrongly
         - IDE plugin problem
@@ -51,10 +49,23 @@ body:
       required: true
 
   - type: dropdown
+    id: versions-affected
+    attributes:
+      label: Versions affected
+      options:
+        - All versions (it has never worked)
+        - Only newer versions (it used to work)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
     id: platform
     attributes:
       label: Platform
+      multiple: true
       options:
+        - All platforms
         - linux-x64
         - linux-arm64
         - macos-arm64
@@ -68,6 +79,10 @@ body:
     attributes:
       label: Steps to reproduce
       description: The smallest code and the exact commands that show the bug.
+      value: |
+        ```
+
+        ```
     validations:
       required: true
 
@@ -86,6 +101,13 @@ body:
       render: text
     validations:
       required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last version that worked
+      description: If this used to work, the last version where it did.
+      placeholder: 0.8.0
 
   - type: textarea
     id: context

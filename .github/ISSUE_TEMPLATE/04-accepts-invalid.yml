@@ -1,0 +1,91 @@
+name: Invalid code accepted
+description: The compiler accepted code that it should have rejected.
+title: "[Accepts invalid] "
+labels: [bug, soundness]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when the missing error is the problem. If valid code compiled but runs incorrectly, use
+        "Wrong program behaviour" instead. A memory-safety break that someone could exploit belongs in a private security
+        report (see the link on the previous page).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no duplicate.
+          required: true
+        - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
+          required: true
+
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: The output of `spp version`. If you built spp yourself, add the commit hash.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: versions-affected
+    attributes:
+      label: Versions affected
+      options:
+        - All versions (it has never worked)
+        - Only newer versions (it used to work)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - All platforms
+        - linux-x64
+        - linux-arm64
+        - macos-arm64
+        - windows-x64
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest S++ code that is wrongly accepted, plus any `spp.toml` settings it needs.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it should be rejected
+      description: The rule it breaks (a quote from the docs helps), and the error you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: consequence
+    attributes:
+      label: What happens when it runs
+      description: If you ran the program, what it did.
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last version that worked
+      description: If this used to work, the last version where it did.
+      placeholder: 0.8.0
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else

@@ -5,7 +5,17 @@ labels: [ergonomics]
 body:
   - type: markdown
     attributes:
-      value: If the compiler shouldn't have reported an error at all, use "Other bug" instead.
+      value: If the compiler shouldn't have reported an error at all, use "Valid code rejected" instead.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and found no duplicate.
+          required: true
+        - label: It still happens on the latest release (`spp self update`), or I built from a recent `master`.
+          required: true
 
   - type: textarea
     id: version
@@ -16,11 +26,23 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: versions-affected
+    attributes:
+      label: Versions affected
+      options:
+        - All versions (it has never worked)
+        - Only newer versions (it used to work)
+        - Not sure
+    validations:
+      required: true
+
   - type: textarea
     id: code
     attributes:
       label: Code
       description: The smallest code that gives the message.
+      render: text
     validations:
       required: true
 
@@ -40,3 +62,10 @@ body:
       description: What was wrong or confusing, and what you'd have wanted it to say or point at.
     validations:
       required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last version that worked
+      description: If this used to work, the last version where it did.
+      placeholder: 0.8.0
